@@ -1092,6 +1092,50 @@ img,svg,canvas{max-width:100%}
 
 .field>span{flex-wrap:wrap;row-gap:2px}.field>span output{white-space:normal}
 @media(max-width:600px){.seg button{min-width:0;font-size:12.5px;padding:0 4px}.seg button small{font-size:10px}}
+
+/* PROJECTS */
+#projects{background:var(--stone)}
+.cflow{position:relative;height:clamp(340px,44vw,500px);margin:8px 0 18px;perspective:1400px}
+.cfStage{position:absolute;inset:0 0 70px;transform-style:preserve-3d}
+.cfItem{position:absolute;left:50%;top:50%;width:min(560px,74%);aspect-ratio:4/3;margin:0;padding:0;border:0;border-radius:22px;overflow:hidden;background:#ddd;cursor:pointer;translate:-50% -50%;transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .6s,box-shadow .6s;box-shadow:0 30px 50px -30px #1d2220aa;transform-style:preserve-3d}
+.cfItem img{width:100%;height:100%;object-fit:cover;display:block}
+.cfItem.on{box-shadow:0 50px 80px -40px #1d2220cc,0 0 0 4px #fff}
+.cfItem:not(.on){filter:saturate(.85) brightness(.88)}
+.cfShine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff40 50%,transparent 60%);background-size:250% 100%;background-position:120% 0;transition:background-position 1s}
+.cfItem.on:hover .cfShine{background-position:-20% 0}
+.cfNav{position:absolute;top:calc(50% - 35px);translate:0 -50%;z-index:200;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--ink);box-shadow:0 12px 28px -12px #1d222099;cursor:pointer;display:grid;place-items:center}
+.cfNav svg{width:22px;height:22px}.cfNav:hover{background:var(--green);color:#fff}
+.cfNav.prev{left:0}.cfNav.next{right:0}
+.cfCap{position:absolute;left:0;right:0;bottom:0;text-align:center}
+.cfCap b{display:block;font:800 19px Montserrat,'Noto Sans Devanagari',sans-serif;color:var(--ink)}
+.cfCap span{font-size:14px;color:var(--mute)}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 22px}
+.pchips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 14px Montserrat,'Noto Sans Devanagari',sans-serif;cursor:pointer}
+.pchips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcard{position:relative;display:block;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;text-align:left;cursor:pointer;box-shadow:0 20px 44px -36px #1d2220aa;transition:transform .25s ease-out,box-shadow .3s;transform-style:preserve-3d;font:inherit;color:inherit}
+.pcard:hover{box-shadow:0 34px 60px -34px #1d2220cc}
+.pimg{display:block;aspect-ratio:4/3;overflow:hidden;background:#e8e4dc}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease-out}
+.pinfo{display:block;padding:14px 16px 16px}
+.pinfo b{display:block;font:800 15.5px Montserrat,'Noto Sans Devanagari',sans-serif;color:var(--ink)}
+.pinfo small{font-size:13px;color:var(--mute)}
+.pzoom{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:12px;background:#ffffffe6;color:var(--ink);display:grid;place-items:center;opacity:0;transform:translateZ(30px) scale(.8);transition:.25s}
+.pzoom svg{width:18px;height:18px}
+.pcard:hover .pzoom,.pcard:focus-visible .pzoom{opacity:1;transform:translateZ(30px) scale(1)}
+.pcta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px;padding:18px 22px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.pcta p{margin:0;color:var(--mute)}.pcta b{color:var(--ink)}
+.lbox{position:fixed;inset:0;z-index:95;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:56px 12px 20px;background:#0f1412f2}
+.lbox[hidden]{display:none}
+.lbox figure{margin:0;display:grid;justify-items:center;gap:12px;min-height:0}
+.lbox img{max-width:100%;max-height:80svh;border-radius:14px;box-shadow:0 40px 80px -30px #000;object-fit:contain}
+.lbox figcaption{color:#fff;font:600 15px Inter,'Noto Sans Devanagari',sans-serif;text-align:center}
+.lbx{position:absolute;right:14px;top:10px;width:46px;height:46px;border-radius:12px;border:0;background:#ffffff1f;color:#fff;font-size:26px;cursor:pointer}
+.lbn{width:48px;height:48px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lbn:hover,.lbx:hover{background:#ffffff3a}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pinfo{padding:10px 12px 12px}.pinfo b{font-size:13.5px}.pinfo small{font-size:12px}.cflow{height:290px}.cfItem{width:80%}.cfNav{width:44px;height:44px}.lbox{grid-template-columns:1fr;padding:56px 8px 16px}.lbn{position:absolute;bottom:18px}.lbn.prev{left:20px}.lbn.next{right:20px}.lbox figure{padding-bottom:56px}}
+@media(prefers-reduced-motion:reduce){.cfItem,.pcard,.pimg img{transition:none}}
 </style>
 </head>
 <body>
@@ -1100,7 +1144,7 @@ img,svg,canvas{max-width:100%}
 <nav id="nav">
   <a class="brand" href="#top" aria-label="Skyline Thinkers home"><img src="icon-white.png" alt=""><span><b>SKYLINE</b><small>THINKERS</small></span></a>
   <div class="links" id="links">
-    <a href="#about">About</a><a href="#founder">Founder</a><a href="#services">Services</a><a href="#studio">3D Studio</a><a href="#designs">Designs</a><a href="#map-approval">Approvals</a><a href="#estimate">Cost estimate</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#founder">Founder</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#map-approval">Approvals</a><a href="#estimate">Cost estimate</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
   </div>
   <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="hi" aria-pressed="false">हिं</button></div>
   <a class="btn wa navWa" data-wa="Hi Skyline Thinkers, I want to discuss my project." href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg><span>WhatsApp</span></a>
@@ -1116,7 +1160,7 @@ img,svg,canvas{max-width:100%}
     <p class="lead">Naksha, 3D elevation, structure, approvals and site guidance — one team for your whole build. <b style="color:#fff">Aapka sapna, hum bana denge.</b></p>
     <div class="cta">
       <a class="btn wa" data-wa="Hi Skyline Thinkers, I want a free consultation for my project." href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Free consultation on WhatsApp</a>
-      <a class="btn ghost" href="#studio">Explore in 3D</a>
+      <a class="btn ghost" href="#projects">See our projects</a>
     </div>
     <div class="trust"><div><b>7.8K+</b>YouTube family</div><div><b>970+</b>learning videos</div><div><b>5</b>practice areas</div></div>
   </div>
@@ -1185,30 +1229,22 @@ img,svg,canvas{max-width:100%}
   </div>
 </section>
 
-<!-- STUDIO -->
-<section class="band tint" id="studio">
+<!-- PROJECTS -->
+<section class="band" id="projects">
   <div class="wrap">
-    <div class="head rv"><div><p class="kick">Interactive 3D studio</p><h2>See your house before it's built.</h2></div><p class="lead" style="margin:0;max-width:44ch">Flip between plan, structure, interiors and the finished look. Drag to rotate.</p></div>
-    <div class="studio rv">
-      <div class="stage"><canvas id="house" aria-label="Interactive 3D model of a G+1 house"></canvas><div class="stageTag" id="stageTag">3D elevation · G+1 villa</div><div class="hint">Drag to rotate</div><div class="tod" id="tod"><button data-t="day" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Day</button><button data-t="night" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Night</button></div></div>
-      <div class="modes" id="modes">
-        <button class="mode" data-m="elev" aria-pressed="true" style="--c:#1d5c4b"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></span><div><b>3D elevation</b><span>The finished look — colours, cladding, glass and landscape.</span></div></button>
-        <button class="mode" data-m="plan" aria-pressed="false" style="--c:#2f7f86"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM3 12h8V3M11 21v-5h10"/></svg></span><div><b>2D floor plan</b><span>Room sizes and layout, planned to your plot and Vastu.</span></div></button>
-        <button class="mode" data-m="struct" aria-pressed="false" style="--c:#c4582c"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 18h18M6 6v12M18 6v12M6 12h12"/></svg></span><div><b>Structure</b><span>Footings, columns, beams and slabs — the RCC frame.</span></div></button>
-        <button class="mode" data-m="int" aria-pressed="false" style="--c:#9e4a5a"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 12a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6H2z"/></svg></span><div><b>Interiors</b><span>Furniture layout, kitchen and bedrooms, roof lifted off.</span></div></button>
-      </div>
+    <div class="head rv"><div><p class="kick">Projects done by us</p><h2>Homes we have designed.</h2></div><p class="lead" style="margin:0;max-width:40ch">Real elevations from our studio, for families across Madhya Pradesh. Tap any project to view it large.</p></div>
+    <div class="cflow rv" id="cflow" aria-roledescription="carousel" aria-label="Featured projects">
+      <div class="cfStage" id="cfStage"></div>
+      <button type="button" class="cfNav prev" id="cfPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" class="cfNav next" id="cfNext" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div class="cfCap" id="cfCap"></div>
     </div>
+    <div class="pchips rv" id="pchips"><button type="button" data-c="all" aria-pressed="true">All projects</button><button type="button" data-c="modern" aria-pressed="false">Modern</button><button type="button" data-c="classical" aria-pressed="false">Classical</button><button type="button" data-c="single" aria-pressed="false">Single-storey</button><button type="button" data-c="multi" aria-pressed="false">G+2 & above</button></div>
+    <div class="pgrid rv" id="pgrid"></div>
+    <div class="pcta rv"><p><b>Want a design like these for your plot?</b> Share your plot size on WhatsApp.</p><a class="btn wa" data-wa="Hi Skyline Thinkers, I saw your projects. I want an elevation design for my plot." href="#contact" target="_blank" rel="noopener">Get my design</a></div>
   </div>
 </section>
-
-<!-- GALLERY -->
-<section class="band" id="designs">
-  <div class="wrap">
-    <div class="head rv"><div><p class="kick">Design showcase</p><h2>Elevations made for Indian plots.</h2></div><a class="btn ghost" data-wa="Hi, I liked your elevation designs. I want a design for my plot." href="#contact" target="_blank" rel="noopener">Get a design like this</a></div>
-    <div class="gal" id="gal"></div>
-    <p class="note">Sample 3D design concepts rendered in our studio style.</p>
-  </div>
-</section>
+<div class="lbox" id="lbox" hidden><button type="button" class="lbx" id="lbx" aria-label="Close">×</button><button type="button" class="lbn prev" id="lbp" aria-label="Previous">‹</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button type="button" class="lbn next" id="lbn" aria-label="Next">›</button></div>
 
 <!-- PROCESS -->
 <section class="band white" id="process">
@@ -1397,7 +1433,7 @@ img,svg,canvas{max-width:100%}
     <div class="fgrid">
       <div><img src="logo-white.png" alt="Skyline Thinkers"><p style="margin-top:16px;max-width:34ch">Architectural design, civil engineering consultancy, approvals, valuation and training — Rewa, Madhya Pradesh.</p></div>
       <div><h4>Services</h4><a href="#services">Architecture & 3D design</a><a href="#services">Structural engineering</a><a href="#approvals">Govt. approvals</a><a href="#valuation">Bank valuation</a><a href="#academy">Training</a></div>
-      <div><h4>Explore</h4><a href="#studio">3D studio</a><a href="#designs">Design showcase</a><a href="#estimate">Cost estimator</a><a href="#blog">Blog</a><a href="#process">Our process</a><a href="#areas">FAQ</a></div>
+      <div><h4>Explore</h4><a href="#projects">Our projects</a><a href="#estimate">Cost estimator</a><a href="#blog">Blog</a><a href="#process">Our process</a><a href="#areas">FAQ</a></div>
       <div><h4>Connect</h4><a data-wa="Hi Skyline Thinkers" href="#contact" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+918982140189">+91 89821 40189</a><a href="mailto:ersaurabhofficial12@gmail.com">ersaurabhofficial12@gmail.com</a><a href="https://www.youtube.com/@SkylineThinkers" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/skylinethinkers/" target="_blank" rel="noopener">Instagram</a><p>Rewa: Behind P K School, Ward 16, Sirmour Choraha, 486001</p><p>Ghaziabad: 123, 2nd Floor, Jaipuria Mall, Indirapuram, 201014</p><p>www.skylinethinkers.com</p></div>
     </div>
     <div class="fbot"><span>© <span id="yr"></span> Skyline Thinkers. All rights reserved.</span><span class="gbar"></span><span>Building ideas into reality</span></div>
@@ -1443,6 +1479,7 @@ const SV=[
 const SHOTS=[];
 $('bento').innerHTML=SV.map((v,k)=>`<article class="bx b${k}" style="--c:${v.c}"><div class="bimg"></div><div class="bshade"></div><span class="bnum">0${k+1}</span><div class="bin"><span class="bic">${ic(v.i)}</span><h3>${v.t}</h3><p>${v.d}</p><ul>${v.l.map(x=>`<li>${x[0]}</li>`).join('')}</ul><a class="bgo" href="${waLink('Hi Skyline Thinkers, I want to know more about: '+v.t)}" target="_blank" rel="noopener"><span>Enquire</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>`).join('');
 document.querySelectorAll('#bento .bx').forEach(el=>{if(typeof tilt==='function')tilt(el,6)});
+["projects/p04.jpg","projects/p14-s.jpg","projects/p09-s.jpg","projects/p18-s.jpg","projects/p10-s.jpg"].forEach((u,k)=>{const b=document.querySelector('#bento .b'+k+' .bimg');if(b){b.style.backgroundImage=`url(${u})`;b.classList.add('on')}});
 window.__svShot=(k,url)=>{SHOTS[k]=url;const b=document.querySelector('#bento .b'+k+' .bimg');if(b){b.style.backgroundImage=`url(${url})`;b.classList.add('on')}};
 $('fSvc').innerHTML=['Complete house design + approval'].concat(...SV.map(s=>s.l.map(x=>x[0]))).map(x=>`<option>${x}</option>`).join('');
 $('rib').innerHTML=[0,1].map(()=>['2D house planning','3D elevation','Interior design','Vastu','Structural design','Estimation','Nagar Nigam approval','TNCP layout','Land diversion','Bank valuation','Site training'].map(x=>`<span>${x}</span>`).join('')).join('');
@@ -1519,7 +1556,7 @@ $('send').addEventListener('click',e=>{if(!val('fName')||val('fPhone').replace(/
 $('form').addEventListener('submit',e=>e.preventDefault());
 
 /* ======== HINDI ======== */
-const HI={"Call us":"कॉल करें","Enquire":"पूछताछ करें","Engineering":"इंजीनियरिंग","Approvals":"स्वीकृति","Valuation":"मूल्यांकन","Naksha, 3D elevation, interiors, Vastu":"नक्शा, 3D एलिवेशन, इंटीरियर, वास्तु","Structure, working drawings, estimates":"स्ट्रक्चर, वर्किंग ड्रॉइंग, एस्टिमेट","Nagar Nigam, TNCP, diversion":"नगर निगम, TNCP, डायवर्शन","Bank & NBFC technical partner":"बैंक व NBFC तकनीकी पार्टनर","Practical site skills for engineers":"इंजीनियरों के लिए प्रैक्टिकल साइट कौशल","Blog":"ब्लॉग","Naksha, 3D elevation, structure, approvals and site guidance \u2014 one team for your whole build.":"नक्शा, 3D एलिवेशन, स्ट्रक्चर, स्वीकृति और साइट मार्गदर्शन — पूरे निर्माण के लिए एक ही टीम।","He started Skyline Thinkers in Rewa to bring design, engineering, approvals and valuation under one roof \u2014 and teaches practical construction to thousands on YouTube.":"उन्होंने डिज़ाइन, इंजीनियरिंग, स्वीकृति और मूल्यांकन को एक छत के नीचे लाने के लिए रीवा में स्काईलाइन थिंकर्स शुरू किया — और यूट्यूब पर हज़ारों लोगों को व्यावहारिक निर्माण सिखाते हैं।","Five practice areas. One accountable team.":"पाँच सेवा क्षेत्र। एक ज़िम्मेदार टीम।","Enquire about this service":"इस सेवा के बारे में पूछें","Rendering 3D\u2026":"3D बन रहा है…","Flip between plan, structure, interiors and the finished look. Drag to rotate.":"प्लान, स्ट्रक्चर, इंटीरियर और तैयार लुक के बीच बदलें। घुमाने के लिए ड्रैग करें।","Plot size + city = total cost, cost per sq ft and material quantities \u2014 in seconds.":"प्लॉट साइज़ + शहर = कुल लागत, प्रति वर्गफुट लागत और मटेरियल मात्रा — कुछ ही सेकंड में।","How we calculate":"हम कैसे गणना करते हैं","Site work across MP. Design delivered online anywhere in India.":"पूरे MP में साइट कार्य। डिज़ाइन पूरे भारत में ऑनलाइन।","Still unsure? Our engineer will call you back.":"अब भी संदेह है? हमारे इंजीनियर आपको कॉल करेंगे।","Ask on WhatsApp":"व्हाट्सऐप पर पूछें","Chat with assistant":"असिस्टेंट से चैट करें","Head office \u00b7 Rewa":"मुख्य कार्यालय · रीवा","Branch \u00b7 Ghaziabad":"शाखा · गाज़ियाबाद","Directions":"रास्ता","Your enquiry opens in WhatsApp, ready to send.":"आपकी पूछताछ व्हाट्सऐप में भेजने के लिए तैयार खुलेगी।","All":"सभी","Cost":"लागत","Hiring":"हायरिंग","Valuation":"मूल्यांकन","Read article":"लेख पढ़ें","Blog & guides":"ब्लॉग व गाइड","Learn before you build.":"बनाने से पहले जानिए।","Get expert help":"विशेषज्ञ मदद लें","min read":"मिनट","House construction cost in Rewa & MP (2026)":"मकान निर्माण लागत: रीवा व MP (2026)","Per sq ft rates for Rewa, Satna, Katni, Jabalpur, Bhopal and Indore \u2014 and what moves your budget.":"रीवा, सतना, कटनी, जबलपुर, भोपाल और इंदौर की प्रति वर्गफुट दरें — और बजट किससे बदलता है।","Nagar Nigam map approval in MP: the ABPAS process":"MP में नगर निगम नक्शा स्वीकृति: ABPAS प्रक्रिया","From document check to sanction letter \u2014 the 7 steps and the usual 30\u201360 day timeline.":"दस्तावेज़ जाँच से स्वीकृति पत्र तक — 7 चरण और सामान्यतः 30–60 दिन।","Documents for building permission in Madhya Pradesh":"MP में भवन अनुज्ञा के लिए दस्तावेज़","Registry, khasra & B-1, diversion, namantaran, tax receipt \u2014 the checklist we use.":"रजिस्ट्री, खसरा व बी-1, डायवर्शन, नामांतरण, कर रसीद — हमारी चेकलिस्ट।","30\u00d740 house plan ideas with Vastu":"30×40 मकान नक्शा: वास्तु के साथ आइडिया","Fitting 3 bedrooms, parking and a Vastu-friendly kitchen on a 1,200 sq ft plot.":"1,200 वर्गफुट प्लॉट में 3 बेडरूम, पार्किंग और वास्तु अनुसार किचन।","Choosing a civil engineer in Rewa, Satna, Katni or Jabalpur":"रीवा, सतना, कटनी या जबलपुर में सिविल इंजीनियर कैसे चुनें","Five questions to ask before you hire \u2014 drawings, site visits, approvals and costing.":"हायर करने से पहले पाँच सवाल — ड्रॉइंग, साइट विज़िट, स्वीकृति और लागत।","Bank property valuation for home loans":"होम लोन के लिए बैंक संपत्ति मूल्यांकन","Documents, site measurement, construction stage and market rate \u2014 how a valuer works.":"दस्तावेज़, साइट नाप, निर्माण चरण और बाज़ार दर — वैल्यूअर कैसे काम करता है।","Founder & Civil Engineer":"संस्थापक व सिविल इंजीनियर","Visit us":"हमसे मिलें","Our offices":"हमारे कार्यालय","Meet our engineer in person \u2014 bring your plot papers and we'll review them on the spot.":"हमारे इंजीनियर से मिलिए — अपने प्लॉट के कागज़ लाइए, हम वहीं जाँच देंगे।","Head office":"मुख्य कार्यालय","Branch office":"शाखा कार्यालय","Rewa, Madhya Pradesh":"रीवा, मध्य प्रदेश","Indirapuram, Ghaziabad":"इंदिरापुरम, गाज़ियाबाद","Behind P K School, Ward 16, Sirmour Choraha, Rewa 486001":"पी के स्कूल के पीछे, वार्ड 16, सिरमौर चौराहा, रीवा 486001","123, 2nd Floor, Jaipuria Mall, Indirapuram, Ghaziabad 201014":"123, दूसरी मंज़िल, जयपुरिया मॉल, इंदिरापुरम, गाज़ियाबाद 201014","Get directions":"रास्ता देखें","Book a visit":"मिलने का समय लें","Design \u00b7 approvals":"डिज़ाइन · स्वीकृति","Design \u00b7 estimates":"डिज़ाइन · एस्टिमेट","Design \u00b7 valuation":"डिज़ाइन · मूल्यांकन","3D \u00b7 approvals":"3D · स्वीकृति","Villas \u00b7 interiors":"विला · इंटीरियर","30\u00d740 \u00b7 East facing":"30×40 · पूर्वमुखी","Rendering 3D\u2026":"3D बन रहा है…","Get a free cost estimate and design advice from our engineer.":"हमारे इंजीनियर से निःशुल्क लागत अनुमान और डिज़ाइन सलाह पाएं।","Document check":"दस्तावेज़ जाँच","We verify registry, khasra/B-1, diversion and tax papers.":"हम रजिस्ट्री, खसरा/बी-1, डायवर्शन और कर रसीद जाँचते हैं।","Step 1":"चरण 1","Site survey":"साइट सर्वे","Plot measurement, road width, levels and setbacks.":"प्लॉट नाप, सड़क की चौड़ाई, लेवल और सेटबैक।","Step 2":"चरण 2","Drawings as per rules":"नियमानुसार ड्रॉइंग","Site plan, floors, section and elevation as per MP Bhumi Vikas Niyam, 2012.":"म.प्र. भूमि विकास नियम 2012 के अनुसार साइट प्लान, फ्लोर, सेक्शन और एलिवेशन।","Step 3":"चरण 3","Online on ABPAS":"ABPAS पर ऑनलाइन","A registered architect or engineer files the application and uploads drawings and papers.":"पंजीकृत आर्किटेक्ट या इंजीनियर आवेदन करते हैं और ड्रॉइंग व कागज़ अपलोड करते हैं।","Step 4":"चरण 4","Fee payment":"शुल्क भुगतान","Permission fee as per built-up area and the city's slab.":"निर्मित क्षेत्र और शहर के स्लैब अनुसार अनुज्ञा शुल्क।","Step 5":"चरण 5","Scrutiny & inspection":"जाँच व निरीक्षण","The authority checks drawings, may inspect the site; we answer queries.":"प्राधिकरण ड्रॉइंग जाँचता है, साइट निरीक्षण हो सकता है; प्रश्नों के जवाब हम देते हैं।","Step 6":"चरण 6","Permission issued":"अनुज्ञा जारी","Sanction letter with a number you can verify on the ABPAS portal.":"स्वीकृति पत्र और नंबर, जिसे ABPAS पोर्टल पर जाँच सकते हैं।","Step 7":"चरण 7","Sale deed (Registry)":"विक्रय पत्र / रजिस्ट्री","Proof of ownership registered at the sub-registrar office.":"उप-पंजीयक कार्यालय में पंजीकृत स्वामित्व का प्रमाण।","Khasra (P-II) & B-1":"खसरा पी-II व बी-1","Revenue records showing owner, khasra number and area.":"मालिक, खसरा नंबर और रकबा दर्शाने वाले राजस्व अभिलेख।","Revenue map (Naksha)":"राजस्व नक्शा","Plot location on the land-record map.":"भू-अभिलेख नक्शे पर प्लॉट की स्थिति।","Diversion order":"डायवर्शन आदेश","Needed if the land was agricultural (NA order).":"यदि ज़मीन कृषि भूमि थी तो आवश्यक।","Mutation (Namantaran)":"नामांतरण","Property recorded in the owner's name.":"संपत्ति मालिक के नाम दर्ज होने का प्रमाण।","Property tax receipt":"संपत्ति कर रसीद","Latest paid receipt from the Nagar Nigam or Palika.":"नगर निगम या पालिका की नवीनतम रसीद।","Identity & photos":"पहचान पत्र व फोटो","Owner's ID proof and passport photographs.":"मालिक का पहचान पत्र और पासपोर्ट फोटो।","Building drawings":"भवन ड्रॉइंग","Site plan, floor plans, section and elevation \u2014 we prepare these.":"साइट प्लान, फ्लोर प्लान, सेक्शन व एलिवेशन — हम बनाते हैं।","Approved layout":"स्वीकृत ले-आउट","For plots in a colony \u2014 copy of the approved layout.":"कॉलोनी के प्लॉट के लिए स्वीकृत ले-आउट की प्रति।","Affidavit / undertaking":"शपथ पत्र","On stamp paper, where the local body asks for it.":"स्टाम्प पेपर पर, जहाँ निकाय माँगे।","Typical time for a clean file: 30\u201360 days. Verify any sanction number yourself on the ABPAS portal.":"साफ़ फाइल के लिए सामान्य समय: 30–60 दिन। किसी भी स्वीकृति नंबर को ABPAS पोर्टल पर स्वयं जाँचें।","Get my map approved":"मेरा नक्शा पास कराएं","House plan & 3D design":"मकान नक्शा व 3D डिज़ाइन","Construction cost estimate":"निर्माण लागत अनुमान","Map approval":"नक्शा स्वीकृति","Something else":"कुछ और","Send on WhatsApp":"व्हाट्सऐप पर भेजें","Send by email":"ईमेल से भेजें","Open cost calculator":"लागत कैलकुलेटर खोलें","Other":"अन्य",
+const HI={"Projects":"प्रोजेक्ट्स","Projects done by us":"हमारे द्वारा किए गए प्रोजेक्ट्स","Homes we have designed.":"हमारे डिज़ाइन किए हुए घर।","Real elevations from our studio, for families across Madhya Pradesh. Tap any project to view it large.":"पूरे मध्य प्रदेश के परिवारों के लिए हमारे स्टूडियो के असली एलिवेशन। बड़ा देखने के लिए किसी भी प्रोजेक्ट पर टैप करें।","All projects":"सभी प्रोजेक्ट","Modern":"मॉडर्न","Classical":"क्लासिकल","Single-storey":"एक मंज़िला","G+2 & above":"G+2 व ऊपर","Want a design like these for your plot?":"अपने प्लॉट के लिए ऐसा डिज़ाइन चाहिए?","Share your plot size on WhatsApp.":"व्हाट्सऐप पर अपना प्लॉट साइज़ भेजें।","Get my design":"मेरा डिज़ाइन पाएं","See our projects":"हमारे प्रोजेक्ट देखें","Our projects":"हमारे प्रोजेक्ट","Call us":"कॉल करें","Enquire":"पूछताछ करें","Engineering":"इंजीनियरिंग","Approvals":"स्वीकृति","Valuation":"मूल्यांकन","Naksha, 3D elevation, interiors, Vastu":"नक्शा, 3D एलिवेशन, इंटीरियर, वास्तु","Structure, working drawings, estimates":"स्ट्रक्चर, वर्किंग ड्रॉइंग, एस्टिमेट","Nagar Nigam, TNCP, diversion":"नगर निगम, TNCP, डायवर्शन","Bank & NBFC technical partner":"बैंक व NBFC तकनीकी पार्टनर","Practical site skills for engineers":"इंजीनियरों के लिए प्रैक्टिकल साइट कौशल","Blog":"ब्लॉग","Naksha, 3D elevation, structure, approvals and site guidance \u2014 one team for your whole build.":"नक्शा, 3D एलिवेशन, स्ट्रक्चर, स्वीकृति और साइट मार्गदर्शन — पूरे निर्माण के लिए एक ही टीम।","He started Skyline Thinkers in Rewa to bring design, engineering, approvals and valuation under one roof \u2014 and teaches practical construction to thousands on YouTube.":"उन्होंने डिज़ाइन, इंजीनियरिंग, स्वीकृति और मूल्यांकन को एक छत के नीचे लाने के लिए रीवा में स्काईलाइन थिंकर्स शुरू किया — और यूट्यूब पर हज़ारों लोगों को व्यावहारिक निर्माण सिखाते हैं।","Five practice areas. One accountable team.":"पाँच सेवा क्षेत्र। एक ज़िम्मेदार टीम।","Enquire about this service":"इस सेवा के बारे में पूछें","Rendering 3D\u2026":"3D बन रहा है…","Flip between plan, structure, interiors and the finished look. Drag to rotate.":"प्लान, स्ट्रक्चर, इंटीरियर और तैयार लुक के बीच बदलें। घुमाने के लिए ड्रैग करें।","Plot size + city = total cost, cost per sq ft and material quantities \u2014 in seconds.":"प्लॉट साइज़ + शहर = कुल लागत, प्रति वर्गफुट लागत और मटेरियल मात्रा — कुछ ही सेकंड में।","How we calculate":"हम कैसे गणना करते हैं","Site work across MP. Design delivered online anywhere in India.":"पूरे MP में साइट कार्य। डिज़ाइन पूरे भारत में ऑनलाइन।","Still unsure? Our engineer will call you back.":"अब भी संदेह है? हमारे इंजीनियर आपको कॉल करेंगे।","Ask on WhatsApp":"व्हाट्सऐप पर पूछें","Chat with assistant":"असिस्टेंट से चैट करें","Head office \u00b7 Rewa":"मुख्य कार्यालय · रीवा","Branch \u00b7 Ghaziabad":"शाखा · गाज़ियाबाद","Directions":"रास्ता","Your enquiry opens in WhatsApp, ready to send.":"आपकी पूछताछ व्हाट्सऐप में भेजने के लिए तैयार खुलेगी।","All":"सभी","Cost":"लागत","Hiring":"हायरिंग","Valuation":"मूल्यांकन","Read article":"लेख पढ़ें","Blog & guides":"ब्लॉग व गाइड","Learn before you build.":"बनाने से पहले जानिए।","Get expert help":"विशेषज्ञ मदद लें","min read":"मिनट","House construction cost in Rewa & MP (2026)":"मकान निर्माण लागत: रीवा व MP (2026)","Per sq ft rates for Rewa, Satna, Katni, Jabalpur, Bhopal and Indore \u2014 and what moves your budget.":"रीवा, सतना, कटनी, जबलपुर, भोपाल और इंदौर की प्रति वर्गफुट दरें — और बजट किससे बदलता है।","Nagar Nigam map approval in MP: the ABPAS process":"MP में नगर निगम नक्शा स्वीकृति: ABPAS प्रक्रिया","From document check to sanction letter \u2014 the 7 steps and the usual 30\u201360 day timeline.":"दस्तावेज़ जाँच से स्वीकृति पत्र तक — 7 चरण और सामान्यतः 30–60 दिन।","Documents for building permission in Madhya Pradesh":"MP में भवन अनुज्ञा के लिए दस्तावेज़","Registry, khasra & B-1, diversion, namantaran, tax receipt \u2014 the checklist we use.":"रजिस्ट्री, खसरा व बी-1, डायवर्शन, नामांतरण, कर रसीद — हमारी चेकलिस्ट।","30\u00d740 house plan ideas with Vastu":"30×40 मकान नक्शा: वास्तु के साथ आइडिया","Fitting 3 bedrooms, parking and a Vastu-friendly kitchen on a 1,200 sq ft plot.":"1,200 वर्गफुट प्लॉट में 3 बेडरूम, पार्किंग और वास्तु अनुसार किचन।","Choosing a civil engineer in Rewa, Satna, Katni or Jabalpur":"रीवा, सतना, कटनी या जबलपुर में सिविल इंजीनियर कैसे चुनें","Five questions to ask before you hire \u2014 drawings, site visits, approvals and costing.":"हायर करने से पहले पाँच सवाल — ड्रॉइंग, साइट विज़िट, स्वीकृति और लागत।","Bank property valuation for home loans":"होम लोन के लिए बैंक संपत्ति मूल्यांकन","Documents, site measurement, construction stage and market rate \u2014 how a valuer works.":"दस्तावेज़, साइट नाप, निर्माण चरण और बाज़ार दर — वैल्यूअर कैसे काम करता है।","Founder & Civil Engineer":"संस्थापक व सिविल इंजीनियर","Visit us":"हमसे मिलें","Our offices":"हमारे कार्यालय","Meet our engineer in person \u2014 bring your plot papers and we'll review them on the spot.":"हमारे इंजीनियर से मिलिए — अपने प्लॉट के कागज़ लाइए, हम वहीं जाँच देंगे।","Head office":"मुख्य कार्यालय","Branch office":"शाखा कार्यालय","Rewa, Madhya Pradesh":"रीवा, मध्य प्रदेश","Indirapuram, Ghaziabad":"इंदिरापुरम, गाज़ियाबाद","Behind P K School, Ward 16, Sirmour Choraha, Rewa 486001":"पी के स्कूल के पीछे, वार्ड 16, सिरमौर चौराहा, रीवा 486001","123, 2nd Floor, Jaipuria Mall, Indirapuram, Ghaziabad 201014":"123, दूसरी मंज़िल, जयपुरिया मॉल, इंदिरापुरम, गाज़ियाबाद 201014","Get directions":"रास्ता देखें","Book a visit":"मिलने का समय लें","Design \u00b7 approvals":"डिज़ाइन · स्वीकृति","Design \u00b7 estimates":"डिज़ाइन · एस्टिमेट","Design \u00b7 valuation":"डिज़ाइन · मूल्यांकन","3D \u00b7 approvals":"3D · स्वीकृति","Villas \u00b7 interiors":"विला · इंटीरियर","30\u00d740 \u00b7 East facing":"30×40 · पूर्वमुखी","Rendering 3D\u2026":"3D बन रहा है…","Get a free cost estimate and design advice from our engineer.":"हमारे इंजीनियर से निःशुल्क लागत अनुमान और डिज़ाइन सलाह पाएं।","Document check":"दस्तावेज़ जाँच","We verify registry, khasra/B-1, diversion and tax papers.":"हम रजिस्ट्री, खसरा/बी-1, डायवर्शन और कर रसीद जाँचते हैं।","Step 1":"चरण 1","Site survey":"साइट सर्वे","Plot measurement, road width, levels and setbacks.":"प्लॉट नाप, सड़क की चौड़ाई, लेवल और सेटबैक।","Step 2":"चरण 2","Drawings as per rules":"नियमानुसार ड्रॉइंग","Site plan, floors, section and elevation as per MP Bhumi Vikas Niyam, 2012.":"म.प्र. भूमि विकास नियम 2012 के अनुसार साइट प्लान, फ्लोर, सेक्शन और एलिवेशन।","Step 3":"चरण 3","Online on ABPAS":"ABPAS पर ऑनलाइन","A registered architect or engineer files the application and uploads drawings and papers.":"पंजीकृत आर्किटेक्ट या इंजीनियर आवेदन करते हैं और ड्रॉइंग व कागज़ अपलोड करते हैं।","Step 4":"चरण 4","Fee payment":"शुल्क भुगतान","Permission fee as per built-up area and the city's slab.":"निर्मित क्षेत्र और शहर के स्लैब अनुसार अनुज्ञा शुल्क।","Step 5":"चरण 5","Scrutiny & inspection":"जाँच व निरीक्षण","The authority checks drawings, may inspect the site; we answer queries.":"प्राधिकरण ड्रॉइंग जाँचता है, साइट निरीक्षण हो सकता है; प्रश्नों के जवाब हम देते हैं।","Step 6":"चरण 6","Permission issued":"अनुज्ञा जारी","Sanction letter with a number you can verify on the ABPAS portal.":"स्वीकृति पत्र और नंबर, जिसे ABPAS पोर्टल पर जाँच सकते हैं।","Step 7":"चरण 7","Sale deed (Registry)":"विक्रय पत्र / रजिस्ट्री","Proof of ownership registered at the sub-registrar office.":"उप-पंजीयक कार्यालय में पंजीकृत स्वामित्व का प्रमाण।","Khasra (P-II) & B-1":"खसरा पी-II व बी-1","Revenue records showing owner, khasra number and area.":"मालिक, खसरा नंबर और रकबा दर्शाने वाले राजस्व अभिलेख।","Revenue map (Naksha)":"राजस्व नक्शा","Plot location on the land-record map.":"भू-अभिलेख नक्शे पर प्लॉट की स्थिति।","Diversion order":"डायवर्शन आदेश","Needed if the land was agricultural (NA order).":"यदि ज़मीन कृषि भूमि थी तो आवश्यक।","Mutation (Namantaran)":"नामांतरण","Property recorded in the owner's name.":"संपत्ति मालिक के नाम दर्ज होने का प्रमाण।","Property tax receipt":"संपत्ति कर रसीद","Latest paid receipt from the Nagar Nigam or Palika.":"नगर निगम या पालिका की नवीनतम रसीद।","Identity & photos":"पहचान पत्र व फोटो","Owner's ID proof and passport photographs.":"मालिक का पहचान पत्र और पासपोर्ट फोटो।","Building drawings":"भवन ड्रॉइंग","Site plan, floor plans, section and elevation \u2014 we prepare these.":"साइट प्लान, फ्लोर प्लान, सेक्शन व एलिवेशन — हम बनाते हैं।","Approved layout":"स्वीकृत ले-आउट","For plots in a colony \u2014 copy of the approved layout.":"कॉलोनी के प्लॉट के लिए स्वीकृत ले-आउट की प्रति।","Affidavit / undertaking":"शपथ पत्र","On stamp paper, where the local body asks for it.":"स्टाम्प पेपर पर, जहाँ निकाय माँगे।","Typical time for a clean file: 30\u201360 days. Verify any sanction number yourself on the ABPAS portal.":"साफ़ फाइल के लिए सामान्य समय: 30–60 दिन। किसी भी स्वीकृति नंबर को ABPAS पोर्टल पर स्वयं जाँचें।","Get my map approved":"मेरा नक्शा पास कराएं","House plan & 3D design":"मकान नक्शा व 3D डिज़ाइन","Construction cost estimate":"निर्माण लागत अनुमान","Map approval":"नक्शा स्वीकृति","Something else":"कुछ और","Send on WhatsApp":"व्हाट्सऐप पर भेजें","Send by email":"ईमेल से भेजें","Open cost calculator":"लागत कैलकुलेटर खोलें","Other":"अन्य",
 "About":"हमारे बारे में","Founder":"संस्थापक","Services":"सेवाएं","3D Studio":"3D स्टूडियो","Designs":"डिज़ाइन","Cost estimate":"लागत अनुमान","Academy":"अकादमी","Contact":"संपर्क","WhatsApp":"व्हाट्सऐप","Approvals":"स्वीकृति","MP map":"MP नक्शा",
 "Architecture · Engineering · Approvals · Valuation":"आर्किटेक्चर · इंजीनियरिंग · स्वीकृति · मूल्यांकन",
 "We turn your":"हम आपके","dream plot":"सपनों के प्लॉट","into a home.":"को घर बनाते हैं।",
@@ -1632,19 +1669,45 @@ if(!seen)setTimeout(()=>{if(box.hidden){tease.classList.add('show');setTimeout((
 }
 
 
+const PJ=[{"i": "p01", "t": "Modern G+1 residence", "v": "Night elevation", "c": "modern"}, {"i": "p02", "t": "Classical white villa", "v": "Corner view", "c": "classical"}, {"i": "p03", "t": "Single-storey contemporary home", "v": "Front elevation", "c": "single"}, {"i": "p04", "t": "Neo-classical villa", "v": "Column portico", "c": "classical"}, {"i": "p05", "t": "Compact single-storey home", "v": "Front elevation", "c": "single"}, {"i": "p06", "t": "Classical G+1 home", "v": "Front elevation", "c": "classical"}, {"i": "p07", "t": "Contemporary G+1 home", "v": "With boundary wall", "c": "modern"}, {"i": "p08", "t": "Single-storey home", "v": "With compound and gate", "c": "single"}, {"i": "p09", "t": "G+3 narrow-plot residence", "v": "Front elevation", "c": "multi"}, {"i": "p10", "t": "Modern G+1 corner home", "v": "Night elevation", "c": "modern"}, {"i": "p11", "t": "G+2 duplex", "v": "Jaali screen facade", "c": "multi"}, {"i": "p12", "t": "G+1 home with jaali panels", "v": "Jaali panel facade", "c": "modern"}, {"i": "p14", "t": "G+2 modern elevation", "v": "Wood and stone cladding", "c": "multi"}, {"i": "p15", "t": "Classical G+1 corner villa", "v": "Corner view", "c": "classical"}, {"i": "p16", "t": "G+1 family residence", "v": "Front elevation", "c": "modern"}, {"i": "p18", "t": "Classical corner residence", "v": "Corner view", "c": "classical"}, {"i": "p19", "t": "Classical corner residence", "v": "Side view", "c": "classical"}, {"i": "p20", "t": "G+2 narrow-plot residence", "v": "Front elevation", "c": "multi"}, {"i": "p21", "t": "Compact G+1 with pergola", "v": "Front elevation", "c": "modern"}];
+const FEAT=["p04", "p01", "p18", "p16", "p10", "p14", "p02", "p07", "p20"];
+
+{
+const grid=$('pgrid'),stage=$('cfStage'),cap=$('cfCap'),reduceM=reduce;
+const byId=id=>PJ.find(p=>p.i===id);
+let list=PJ.slice();
+function renderGrid(c){list=PJ.filter(p=>c==='all'||p.c===c);grid.innerHTML=list.map((p,k)=>`<button type="button" class="pcard" data-k="${k}"><span class="pimg"><img src="projects/${p.i}-s.jpg" alt="${p.t} — ${p.v}, designed by Skyline Thinkers" loading="lazy" decoding="async"></span><span class="pinfo"><b>${p.t}</b><small>${p.v}</small></span><span class="pzoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></button>`).join('')}
+renderGrid('all');
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('pchips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid(b.dataset.c)});
+grid.addEventListener('pointermove',e=>{if(reduceM||e.pointerType!=='mouse')return;const c=e.target.closest('.pcard');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateZ(10px)`;const im=c.querySelector('img');im.style.transform=`scale(1.12) translate(${-x*14}px,${-y*14}px)`});
+grid.addEventListener('pointerout',e=>{const c=e.target.closest('.pcard');if(c&&!c.contains(e.relatedTarget)){c.style.transform='';c.querySelector('img').style.transform=''}});
+/* lightbox */
+const lb=$('lbox');let li=0,lset=list;
+function lshow(k){li=(k+lset.length)%lset.length;const p=lset[li];$('lbimg').src='projects/'+p.i+'.jpg';$('lbimg').alt=p.t+' — '+p.v;$('lbcap').textContent=p.t+' · '+p.v+'  ('+(li+1)+'/'+lset.length+')'}
+function lopen(set,k){lset=set;lb.hidden=false;document.body.style.overflow='hidden';lshow(k);$('lbx').focus()}
+function lclose(){lb.hidden=true;document.body.style.overflow=''}
+grid.addEventListener('click',e=>{const c=e.target.closest('.pcard');if(c)lopen(list,+c.dataset.k)});
+$('lbx').addEventListener('click',lclose);$('lbp').addEventListener('click',()=>lshow(li-1));$('lbn').addEventListener('click',()=>lshow(li+1));
+lb.addEventListener('click',e=>{if(e.target===lb)lclose()});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lclose();if(e.key==='ArrowLeft')lshow(li-1);if(e.key==='ArrowRight')lshow(li+1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lshow(li+(d<0?1:-1))});
+/* 3D coverflow */
+const F=FEAT.map(byId);let ci=0;
+stage.innerHTML=F.map((p,k)=>`<button type="button" class="cfItem" data-k="${k}" aria-label="${p.t}"><img src="projects/${p.i}-s.jpg" alt="${p.t} — ${p.v}" decoding="async"${k>2?' loading="lazy"':''}><span class="cfShine"></span></button>`).join('');
+const items=[...stage.children];
+function layout(){const n=F.length,w=stage.clientWidth,step=Math.min(260,w*.34);items.forEach((el,k)=>{let d=k-ci;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d);el.style.transform=`translateX(${d*step}px) translateZ(${-a*170}px) rotateY(${d===0?0:(d<0?42:-42)}deg)`;el.style.zIndex=100-a;el.style.opacity=a>2?0:1;el.style.pointerEvents=a>2?'none':'auto';el.classList.toggle('on',d===0)});const p=F[ci];cap.innerHTML='';const b=document.createElement('b');b.textContent=p.t;const sm=document.createElement('span');sm.textContent=p.v+' · '+(ci+1)+' / '+F.length;cap.append(b,sm)}
+const go=k=>{ci=(k+F.length)%F.length;layout()};
+$('cfPrev').addEventListener('click',()=>{stop();go(ci-1)});$('cfNext').addEventListener('click',()=>{stop();go(ci+1)});
+stage.addEventListener('click',e=>{const it=e.target.closest('.cfItem');if(!it)return;const k=+it.dataset.k;stop();if(k===ci)lopen(F,k);else go(k)});
+$('cflow').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){stop();go(ci-1)}if(e.key==='ArrowRight'){stop();go(ci+1)}});
+let sx=0;stage.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){stop();go(ci+(d<0?1:-1))}});
+let timer=null,vis=false;const stop=()=>{clearInterval(timer);timer=null};
+new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe($('cflow'));
+if(!reduceM)timer=setInterval(()=>{if(vis&&!document.hidden)go(ci+1)},4200);
+new ResizeObserver(layout).observe(stage);layout();
+}
 try{if(localStorage.getItem('st-lang')==='hi')setLang('hi')}catch(x){}
 /* ======== 3D ======== */
-/* ---- GALLERY (rendered once, lazily) ---- */
-const GV=[
- {t:'Modern G+1 villa',s:'30×40 · East facing',c:'#1d5c4b',night:false,o:{n:2,wall:0xf4f1ea,band:0x2a2826,accent:0xc49a5a,clad:0x8a5a3b,car:0x9e1b24}},
- {t:'Contemporary duplex',s:'35×50 · North facing',c:'#2f7f86',night:true,o:{n:2,wall:0xffffff,band:0x2c2926,accent:0x14a38c,clad:0xb07a4f,car:0xe9e9e9}},
- {t:'G+2 family home',s:'30×50 · West facing',c:'#c98f2a',night:false,o:{n:3,wall:0xf1e4d2,band:0x5a2e17,accent:0xd9a441,clad:0x5c3b28,car:0x1d3557}},
- {t:'Commercial complex',s:'40×60 · Main road',c:'#9e4a5a',night:true,o:{n:3,style:'commercial',wall:0xf5f0e9,band:0xad8756,accent:0x9e4a5a,clad:0xc98f2a,car:0x222222}},
- {t:'Compact row house',s:'20×45 · South facing',c:'#c4582c',night:false,o:{n:2,wall:0xf8e6dc,band:0x7a2336,accent:0x1d5c4b,clad:0x7a5134,car:0xd9a441}},
- {t:'G+3 apartment',s:'40×60 · Corner plot',c:'#6b5b4b',night:false,o:{n:4,wall:0xeef3f1,band:0x453b2d,accent:0xc4582c,clad:0x8a5a3b,car:0xa8a49f}}
-];
-$('gal').innerHTML=GV.map((g,i)=>`<figure class="gi rv" style="--c:${g.c};margin:0"><div class="ph"><span class="ld">Rendering 3D…</span><img id="g${i}" alt="3D rendered elevation design: ${g.t}, ${g.s}" hidden></div><figcaption class="cap"><div><b>${g.t}</b><span>${g.s}${g.night?' · night view':''}</span></div><span class="tag">3D</span></figcaption></figure>`).join('');
-document.querySelectorAll('#gal .rv').forEach(el=>io.observe(el));
 const loader=$('loader');const hideLoader=()=>loader&&loader.classList.add('done');
 if(document.readyState==='complete')setTimeout(hideLoader,150);else addEventListener('load',()=>setTimeout(hideLoader,150));setTimeout(hideLoader,700);
 const loadJS=u=>new Promise((res,rej)=>{const e=document.createElement('script');e.src=u;e.onload=res;e.onerror=rej;document.head.appendChild(e)});
@@ -1945,13 +2008,6 @@ function renderShots(list,cb){
     S.traverse(o=>{if(o.geometry)o.geometry.dispose()});i++;setTimeout(next,40)};
   next();
 }
-const SVSHOTS=[
-  {o:{n:2},cam:[20,8,25],look:[0,3.4,2]},
-  {o:{n:3},mode:'struct',cam:[25,12,23],look:[0,4,0]},
-  {o:{n:2},mode:'plan',cam:[0,34,.01],look:[0,0,0],fov:32},
-  {o:{n:3,wall:0xf1e4d2,band:0x3a2416,accent:0xd9a441,clad:0x5c3b28},night:true,cam:[19,8,27],look:[0,4.6,2]},
-  {o:{n:2},mode:'int',cam:[12,17,15],look:[0,0,0]}];
-{const so=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;so.disconnect();renderShots(SVSHOTS.map(x=>Object.assign({w:960,h:760},x)),(k,u)=>window.__svShot&&window.__svShot(k,u))},{rootMargin:'600px'});so.observe($('bento'))}
 
 /* ---- STUDIO ---- */
 lazy3D('house',function studio(){
@@ -2041,9 +2097,6 @@ lazy3D('mpMap',function mpMap(){
 });
 
 const gio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;gio.disconnect();renderGallery()},{rootMargin:'500px'});gio.observe($('gal'));
-function renderGallery(){
-  renderShots(GV.map(g=>{const n=g.o.n;return{o:g.o,night:g.night,cam:[16+n*1.3,3.2+n*1.9,25+n*2.6],look:[0,n*1.55,2]}}),(k,u)=>{const img=$('g'+k);img.src=u;img.hidden=false;const ld=img.previousElementSibling;if(ld)ld.remove()});
-}
 
 }
 

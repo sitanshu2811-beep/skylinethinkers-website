@@ -2,10 +2,29 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://skylinethinkers.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://skylinethinkers.com/founder.jpg</image:loc></image:image>
     <image:image><image:loc>https://skylinethinkers.com/logo-color.png</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p14.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p15.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p16.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p18.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p19.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p20.jpg</image:loc></image:image>
+    <image:image><image:loc>https://skylinethinkers.com/projects/p21.jpg</image:loc></image:image>
   </url>
 </urlset>
